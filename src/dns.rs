@@ -4,6 +4,7 @@ use domain::base::iana::Class;
 use domain::base::{Dname, Rtype};
 use domain::rdata::A;
 use rand::prelude::*;
+use regex::Regex;
 use std::net::IpAddr;
 use std::ops::Deref;
 use std::rc::Rc;
@@ -77,4 +78,30 @@ fn rng_domain() -> String {
     let mut bts = [0u8; 12];
     rng.fill_bytes(&mut bts);
     hex::encode(bts)
+}
+
+/// parse DNS from openvpn log written to stdout
+pub fn parse_dns(line: String) -> Option<String> {
+    if !line.contains("PUSH: Received control message") {
+        return None;
+    } else {
+    }
+    let dhcp_option_dns_re = Regex::new(r"dhcp-option DNS ([^,]+),").unwrap();
+    for ip in dhcp_option_dns_re.captures_iter(&line) {
+        return Some((&ip[1]).to_string());
+    }
+    None
+}
+
+/// parse TUN/TAP device from openvpn log written to stdout
+pub fn parse_tun_device(line: String) -> Option<String> {
+    if !line.contains("TUN/TAP device") {
+        return None;
+    } else {
+    }
+    let tun_device_re = Regex::new(r"TUN/TAP device ([a-z0-9]+) opened").unwrap();
+    for device in tun_device_re.captures_iter(&line) {
+        return Some((&device[1]).to_string());
+    }
+    None
 }
