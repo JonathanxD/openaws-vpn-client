@@ -51,6 +51,7 @@
           buildInputs = [ pkg-config glib gtk3 openvpn-patched ];
           nativeBuildInputs =
             [ pkg-config wrapGAppsHook makeWrapper toolchain ];
+          XDG_DATA_DIRS="${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS";
         };
       });
 }
