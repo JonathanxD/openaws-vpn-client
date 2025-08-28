@@ -27,10 +27,10 @@ dirs = "=4.0.0"
 domain = { version = "=0.6.1", features = ["tokio", "resolv"] }
 rand = "=0.8.4"
 hex = "=0.4.3"
-open = "=2.0.2"
 tokio-stream = "=0.1.8"
 temp-dir = "=0.1.11"
 ctrlc = "=3.2.1"
+webbrowser = { version = "=1.0.5", features = ["hardened"] }
 
 [profile.release]
 strip = "symbols"
