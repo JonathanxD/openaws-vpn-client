@@ -117,7 +117,7 @@ impl ConnectionManager {
                             let auth = run_ovpn(log, config_file, first_addr, port).await; // Failure point addrs[0]
                             *lock = Some(Pwd { pwd: auth.pwd });
 
-                            open::that(auth.url).unwrap()
+                            webbrowser::open(auth.url.as_str()).unwrap()
                         })
                     };
 
