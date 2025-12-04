@@ -38,7 +38,8 @@
         };
 
         overlays.default = final: prev: {
-          openaws-vpn-client = self.outputs.defaultPackage.${prev.system};
+          openaws-vpn-client =
+            self.outputs.defaultPackage.${prev.stdenv.hostPlatform.system};
         };
 
         openvpn-patched =
